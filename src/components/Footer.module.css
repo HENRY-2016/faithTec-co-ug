@@ -1,0 +1,162 @@
+/* Base Footer Styles */
+.footer {
+color: white;
+background-color: black;
+font-size: 14px;
+position: relative;
+padding: 0 15px;
+}
+
+.footerTop {
+padding-top: 50px;
+padding-bottom: 30px;
+}
+
+/* Grid System */
+.row {
+display: flex;
+flex-wrap: wrap;
+margin-right: -15px;
+margin-left: -15px;
+}
+
+.gy4 {
+margin-top: -1.5rem;
+}
+
+.gy4 > * {
+margin-top: 1.5rem;
+}
+
+/* Columns - Mobile First */
+.colLg2, .colLg3, .colMd4, .colSm6 {
+width: 100%;
+padding-right: 15px;
+padding-left: 15px;
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+.colSm6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+.colMd4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+}
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+.colLg2 {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+}
+.colLg3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+}
+
+/* Footer Content Styles */
+.footerPadding {
+padding-left: 50px !important;
+}
+
+.footerLinks {
+margin-bottom: 30px;
+}
+
+.footerLinks h4 {
+font-size: 16px;
+font-weight: bold;
+position: relative;
+padding-bottom: 12px;
+margin-bottom: 15px;
+}
+
+.footerLinks h4::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: 0;
+width: 30px;
+height: 2px;
+background: #4a6bff;
+}
+
+.footerLinks ul {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+.footerLinks ul li {
+padding: 8px 0;
+display: flex;
+align-items: center;
+}
+
+.footerLinks ul li:first-child {
+padding-top: 0;
+}
+
+.footerLinks ul a {
+color: white;
+display: inline-block;
+line-height: 1;
+transition: all 0.3s ease;
+text-decoration: none;
+}
+
+.footerLinks ul a:hover {
+color: #4a6bff;
+padding-left: 5px;
+}
+
+/* Spacing Utilities */
+.mt3 {
+margin-top: 1rem !important;
+}
+
+/* Footer Bottom */
+.footerBottom {
+padding: 20px 0;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+text-align: center;
+}
+
+.copyright p {
+margin: 0;
+color: rgba(255, 255, 255, 0.7);
+font-size: 13px;
+}
+
+/* Mobile Specific Adjustments */
+@media (max-width: 767px) {
+.footerPadding {
+    padding-left: 15px !important;
+}
+
+.footerTop {
+    padding-top: 30px;
+}
+
+.footerLinks {
+    margin-bottom: 20px;
+}
+
+.footerLinks h4 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.footerLinks ul li {
+    padding: 6px 0;
+}
+}

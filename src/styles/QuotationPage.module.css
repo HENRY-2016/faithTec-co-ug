@@ -1,0 +1,240 @@
+/* Base Styles */
+.quotationPage {
+max-width: 1200px;
+margin: 0 auto;
+padding: 2rem 1rem;
+}
+
+.pageTitle {
+font-size: 2rem;
+margin-bottom: 2rem;
+color: #2c3e50;
+text-align: center;
+}
+
+.quotationContainer {
+display: flex;
+gap: 2rem;
+}
+
+/* Product Section */
+.productSection {
+flex: 1;
+}
+
+.sectionTitle {
+font-size: 1.5rem;
+margin-bottom: 1.5rem;
+color: #2c3e50;
+padding-bottom: 0.5rem;
+border-bottom: 2px solid #f0f0f0;
+}
+
+.productCard {
+display: flex;
+gap: 1.5rem;
+padding: 1.5rem;
+border: 1px solid #e0e0e0;
+border-radius: 8px;
+background: white;
+}
+
+.productImage {
+width: 200px;
+height: 200px;
+position: relative;
+flex-shrink: 0;
+border: 1px solid #f0f0f0;
+border-radius: 4px;
+}
+
+.productInfo {
+flex: 1;
+}
+
+.productInfo h3 {
+margin: 0 0 0.5rem 0;
+font-size: 1.3rem;
+color: #2c3e50;
+}
+
+.productDescription {
+color: #666;
+margin-bottom: 1.5rem;
+line-height: 1.5;
+}
+
+.priceRow {
+display: flex;
+justify-content: space-between;
+margin-bottom: 0.75rem;
+font-size: 0.95rem;
+}
+
+.priceRow span:first-child {
+color: #666;
+}
+
+.priceRow span:last-child {
+font-weight: 500;
+}
+
+.subtotalRow {
+margin-top: 1.5rem;
+padding-top: 1rem;
+border-top: 1px dashed #e0e0e0;
+font-weight: 600;
+font-size: 1.1rem;
+}
+
+.quantityControl,
+.discountControl {
+margin: 1.5rem 0;
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+
+.quantityControl label,
+.discountControl label {
+min-width: 80px;
+color: #666;
+}
+
+.quantityControl input,
+.discountControl input {
+width: 80px;
+padding: 0.5rem;
+border: 1px solid #e0e0e0;
+border-radius: 4px;
+}
+
+/* Customer Section */
+.customerSection {
+flex: 1;
+}
+
+.customerForm {
+padding: 1.5rem;
+border: 1px solid #e0e0e0;
+border-radius: 8px;
+background: white;
+}
+
+.formGroup {
+margin-bottom: 1.25rem;
+}
+
+.formGroup label {
+display: block;
+margin-bottom: 0.5rem;
+color: #666;
+font-size: 0.95rem;
+}
+
+.formGroup input,
+.formGroup textarea {
+width: 100%;
+padding: 0.75rem;
+border: 1px solid #e0e0e0;
+border-radius: 4px;
+font-size: 1rem;
+}
+
+.formGroup textarea {
+resize: vertical;
+min-height: 80px;
+}
+
+.formRow {
+display: flex;
+gap: 1.5rem;
+}
+
+.formRow .formGroup {
+flex: 1;
+margin-bottom: 1.25rem;
+}
+
+.formActions {
+display: flex;
+justify-content: flex-end;
+gap: 1rem;
+margin-top: 2rem;
+}
+
+.cancelButton {
+padding: 0.75rem 1.5rem;
+background: var(--red-colour);
+color: white;
+border: 1px solid #e0e0e0;
+border-radius: 4px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.cancelButton:hover {
+background: #f8f9fa;
+color: var(--red-colour);
+}
+
+.submitButton {
+padding: 0.75rem 1.5rem;
+background: #4a6bff;
+color: white;
+border: none;
+border-radius: 4px;
+font-weight: 600;
+cursor: pointer;
+transition: background 0.2s ease;
+}
+
+.submitButton:hover {
+background: #3a5bef;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+.quotationContainer {
+    flex-direction: column;
+}
+}
+
+@media (max-width: 768px) {
+.productCard {
+    flex-direction: column;
+}
+
+.productImage {
+    width: 100%;
+    height: 300px;
+}
+
+.formRow {
+    flex-direction: column;
+    gap: 0;
+}
+}
+
+@media (max-width: 480px) {
+.pageTitle {
+    font-size: 1.7rem;
+}
+
+.quantityControl,
+.discountControl {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.formActions {
+    flex-direction: column;
+}
+
+.cancelButton,
+.submitButton {
+    width: 100%;
+}
+}
