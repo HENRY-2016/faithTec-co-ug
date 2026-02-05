@@ -1,0 +1,36 @@
+/* Add to your CSS file */
+.queries-list {
+    margin-top: 20px;
+}
+
+.query-item {
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid #007bff;
+}
+
+.query-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.query-content {
+    margin-bottom: 10px;
+}
+
+.query-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.no-queries {
+    text-align: center;
+    padding: 20px;
+    color: #6c757d;
+}

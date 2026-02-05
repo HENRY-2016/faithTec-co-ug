@@ -1,0 +1,153 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import {useNavigate } from 'react-router-dom';
+import { headers } from '../utilities/Env';
+import "./Auth.css";
+import {APIUserStore } from '../utilities/APIS';
+import { TEXT_ERROR_INPUTS_CONTACTS, TEXT_CONNECTION_ERROR } from '../utilities/Text';
+import useCustomToast from '../hooks/useToast';
+import { LogoIcon } from '../assets';
+
+const Register = () => {
+    const showToast = useCustomToast();
+    const navigate = useNavigate()
+    const [email, setEmail] = useState('');
+    const [name, setName] = useState('');
+    const [password, setPassword] = useState('');
+
+
+const handleSave = async () => {
+    if (!email || !password || !name) {
+        showToast("Warning", TEXT_ERROR_INPUTS_CONTACTS, "warning");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('email', email);
+    formData.append('password', password);
+    formData.append('name', name);
+
+    try {
+        const postRequest = await axios.post(APIUserStore, formData, { headers });
+        const response = postRequest.data;
+        if (response.status === "success"){
+            showToast("Success", response.message, "success");
+            setTimeout(() => {
+                navigate("/")}, 2000);
+        }
+        else{
+            showToast("Error","Unknown Server Error, Account Not Created", "error");
+        }
+    } catch (error) {
+        if (error.response) {
+            // Handle validation errors (422 status)
+            if (error.response.status === 422) {
+                const errors = error.response.data.errors;
+                let errorMessages = [];
+                // Collect all validation error messages
+                for (const field in errors) {
+                    errorMessages.push(...errors[field]);
+                }
+                // Show all error messages in toast
+                showToast(
+                    "Validation Error",
+                    errorMessages.join("\n"),
+                    "error"
+                );
+            }
+            // Handle other API errors
+            else {
+                showToast(
+                    "Error",
+                    error.response.data.message || "An error occurred",
+                    "error"
+                );
+            }
+        }
+        // Handle network errors
+        else if (error.code === "ERR_NETWORK") {
+            showToast("Connection Error", TEXT_CONNECTION_ERROR, "error");
+        }
+        // Handle other unexpected errors
+        else {
+            showToast("Error", "An unexpected error occurred", "error");
+        }
+    }
+};
+
+return (
+    <div className="login-container">
+        <div className="login-form-section">
+            <div className="login-form-container">
+                <h1 className="login-form-title">Welcome Back!</h1>
+                <p className="login-form-subtitle">Sign up to access your account</p>
+                <div>
+                    <div className="login-form-group">
+                        <label htmlFor="name">Full Name</label>
+                        <i className="fas fa-envelope input-icon"></i>
+                        <input 
+                            type="text" 
+                            id="name"
+                            placeholder="Full Name" 
+                            required 
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+                    </div>
+                    <div className="login-form-group">
+                        <label htmlFor="email">Email Address</label>
+                        <i className="fas fa-envelope input-icon"></i>
+                        <input 
+                            type="email" 
+                            id="email"
+                            placeholder="your@email.com" 
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+                    <div className="login-form-group">
+                        <label htmlFor="password">Password</label>
+                        <i className="fas fa-lock input-icon"></i>
+                        <input 
+                            type="password"
+                            id="password"
+                            placeholder="••••••••" 
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
+                    <button 
+                        type="button" 
+                        onClick={handleSave} 
+                        className="login-btn"
+                    >
+                        Create Account
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div className="login-branding-section">
+            <div className="background-shape shape-1"></div>
+            <div className="background-shape shape-2"></div>
+            <div className="background-shape shape-3"></div>
+            <div className="background-shape shape-4"></div>
+            <div className="branding-content">
+                <div className="company-logo-div">
+                <center>
+                    <img src={LogoIcon} alt="Prime Group Logo" />
+                </center>
+                </div>
+                <h1 className="company-name">Faith Tech</h1>
+                <div className="company-info">
+                <p>Faith Technology and Surveillance Security Systems Limited</p>
+                </div>
+            </div>
+        </div>
+    </div>
+);
+};
+
+export default Register;
